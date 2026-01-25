@@ -10,7 +10,7 @@ function LoginAdmin() {
   const onSubmit = async (data) => {
     try {
       // GET admin details by email
-      const response = await axios.get(`http://localhost:9125/admin-api/admin/${data.email}`); // adjust backend URL if needed
+      const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/admin-api/admin/${data.email}`); // adjust backend URL if needed
       const admin = response.data.payload;
       if (admin.password === data.password) {
         console.log('Login successful!');

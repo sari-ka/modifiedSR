@@ -30,7 +30,7 @@ const VillageProfile = () => {
     if (!trustId) return;
   
     try {
-      const response = await axios.get(`http://localhost:9125/village-api/trust/${trustId}`);
+      const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/trust/${trustId}`);
       console.log(response)
       const trustName = response.data.trust_name;
       setTrustNames(prev => ({ ...prev, [trustId]: trustName }));
@@ -49,7 +49,7 @@ const VillageProfile = () => {
       if (projectType === 'accepted') {
         // Special API call for accepted projects with trust info
         const res = await axios.get(
-          `http://localhost:9125/village-api/village/${villageDetails.name}/problems/accepted-with-village`
+          `${import.meta.env.VITE_API_BASE_URL}/village-api/village/${villageDetails.name}/problems/accepted-with-village`
         );
         setModalProjects(res.data.payload || []);
       } else {
@@ -76,7 +76,7 @@ const VillageProfile = () => {
 
     try {
       setLoading(true);
-      const res = await axios.get(`http://localhost:9125/village-api/village/${villageId}`);
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/village/${villageId}`);
       if (res.data.payload) {
         const villageData = res.data.payload;
         setVillageDetails(villageData);
@@ -109,10 +109,10 @@ const VillageProfile = () => {
     if (!villageId) return;
   
     try {
-      const villageRes = await axios.get(`http://localhost:9125/village-api/village/${villageId}`);
+      const villageRes = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/village/${villageId}`);
       const villageDetails = villageRes.data.payload;
       const vid = villageDetails._id;
-      const res = await axios.get(`http://localhost:9125/village-api/village/${vid}/top-trust`);
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/village/${vid}/top-trust`);
       const trusts = res.data.payload || [];
 
       setTopTrusts(trusts);

@@ -13,7 +13,7 @@ function Register_in() {
     async function handleIndividualRegistration(obj) {
       setRegisterDetails(obj);
       try {
-          let res = await axios.post('http://localhost:9125/individual-api/individual', obj);
+          let res = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/individual-api/individual`, obj);
           if (res.status === 201) {
               navigate('/individual');
               seterror('')

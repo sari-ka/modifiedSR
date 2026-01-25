@@ -12,7 +12,7 @@ function Register_tr() {
     setRegisterDetails(obj);
 
     try {
-        let res = await axios.post('http://localhost:9125/trust-api/trust', obj);
+        let res = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/trust-api/trust`, obj);
         console.log(res);
 
         if (res.status === 201) {

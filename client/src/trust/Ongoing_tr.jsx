@@ -19,14 +19,14 @@ function Ongoing_tr() {
           return;
         }
 
-        const res = await axios.get(`http://localhost:9125/trust-api/${currentTrust}/ongoing`);
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/trust-api/${currentTrust}/ongoing`);
         const assignedProblems = res.data || [];
 
         const problemDetails = await Promise.all(
           assignedProblems.map(async (assignedProblem) => {
             try {
               if (assignedProblem.village_id && assignedProblem.problem_id) {
-                const response = await axios.get(`http://localhost:9125/village-api/${assignedProblem.village_id}/problem/${assignedProblem.problem_id}`);
+                const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/${assignedProblem.village_id}/problem/${assignedProblem.problem_id}`);
                 const fullProblem = response.data;
 
                 setProblemVillageMap(prev => ({
@@ -84,7 +84,7 @@ function Ongoing_tr() {
       formData.append("proof", proofImage);
 
       const res = await axios.put(
-        `http://localhost:9125/trust-api/trust/${villageId}/${problemId}/done`,
+        `${import.meta.env.VITE_API_BASE_URL}/trust-api/trust/${villageId}/${problemId}/done`,
         formData,
         {
           headers: {
@@ -96,13 +96,13 @@ function Ongoing_tr() {
       if (res.data && res.data.payload) {
         console.log("Problem marked as done:", res.data.payload);
 
-        const refreshRes = await axios.get(`http://localhost:9125/trust-api/${currentTrust}/ongoing`);
+        const refreshRes = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/trust-api/${currentTrust}/ongoing`);
         const refreshedAssigned = refreshRes.data || [];
 
         const refreshedProblems = await Promise.all(
           refreshedAssigned.map(async (assignedProblem) => {
             try {
-              const response = await axios.get(`http://localhost:9125/village-api/${assignedProblem.village_id}/problem/${assignedProblem.problem_id}`);
+              const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/${assignedProblem.village_id}/problem/${assignedProblem.problem_id}`);
               return response.data;
             } catch {
               return null;

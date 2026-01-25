@@ -22,8 +22,8 @@ function Add_receipt() {
     const fetchData = async () => {
       try {
         const [trustRes, villageRes] = await Promise.all([
-          axios.get('http://localhost:9125/trust-api/trust'),
-          axios.get('http://localhost:9125/village-api/village'),
+          axios.get(`${import.meta.env.VITE_API_BASE_URL}/trust-api/trust`),
+          axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/village`),
         ]);
         setTrusts(Array.isArray(trustRes.data.payload) ? trustRes.data.payload : []);
         setVillages(Array.isArray(villageRes.data.payload) ? villageRes.data.payload : []);
@@ -72,7 +72,7 @@ function Add_receipt() {
 
     setLoading(true);
     try {
-      const res = await axios.post('http://localhost:9125/individual-api/upload-receipt', formData, {
+      const res = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/individual-api/upload-receipt`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 

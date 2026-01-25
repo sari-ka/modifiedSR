@@ -14,7 +14,7 @@ function Register_vi() {
   
       try {
         seterror('')
-          let res = await axios.post(`http://localhost:9125/village-api/village`, obj);
+          let res = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/village-api/village`, obj);
           console.log(res);
   
           if (res.status === 201) {

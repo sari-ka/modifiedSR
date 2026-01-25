@@ -10,7 +10,7 @@ function Verified_tr() {
   useEffect(() => {
     const fetchVerifiedTrusts = async () => {
       try {
-        const res = await axios.get('http://localhost:9125/admin-api/admins/verified-trusts');
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/admin-api/admins/verified-trusts`);
         if (Array.isArray(res.data.payload)) {
           setTrusts(res.data.payload);
         } else {

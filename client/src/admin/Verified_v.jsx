@@ -10,7 +10,7 @@ function Verified_v() {
   useEffect(() => {
     const fetchVerifiedVillages = async () => {
       try {
-        const res = await axios.get('http://localhost:9125/admin-api/admins/verified-villages');
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/admin-api/admins/verified-villages`);
         console.log(res)
         if (Array.isArray(res.data.payload)) {
           setVillages(res.data.payload);

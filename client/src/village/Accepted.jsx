@@ -20,7 +20,7 @@ const Accepted = ({ villageId }) => {
 
       try {
         const response = await axios.get(
-          `http://localhost:9125/village-api/${currentVillage}/problems/accepted`
+          `${import.meta.env.VITE_API_BASE_URL}/village-api/${currentVillage}/problems/accepted`
         );
 
         console.log('API Response:', response);
@@ -47,11 +47,11 @@ const Accepted = ({ villageId }) => {
     try {
       setStatusMessage('Processing...');
       const res = await axios.put(
-        `http://localhost:9125/village-api/${currentVillage}/problem/${problemId}/village-accept`
+        `${import.meta.env.VITE_API_BASE_URL}/village-api/${currentVillage}/problem/${problemId}/village-accept`
       );
 
       const villageResponse = await axios.get(
-        `http://localhost:9125/village-api/village/${currentVillage}`
+        `${import.meta.env.VITE_API_BASE_URL}/village-api/village/${currentVillage}`
       );
 
       const villageData = villageResponse.data.payload;
@@ -66,7 +66,7 @@ const Accepted = ({ villageId }) => {
       }
 
       const assignResponse = await axios.post(
-        `http://localhost:9125/trust-api/trust/assign-problem`,
+        `${import.meta.env.VITE_API_BASE_URL}/trust-api/trust/assign-problem`,
         { trustId, villageId, problemId }
       );
 

@@ -10,7 +10,7 @@ function Unver_tr() {
   useEffect(() => {
     const fetchUnverifiedTrusts = async () => {
       try {
-        const res = await axios.get('http://localhost:9125/admin-api/admins/unverified-trusts');
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/admin-api/admins/unverified-trusts`);
         setTrusts(res.data.payload);
       } catch (err) {
         setError("Error loading unverified trusts.");
@@ -24,7 +24,7 @@ function Unver_tr() {
 
   const handleApproveTrust = async (trustId) => {
     try {
-      const res = await axios.patch(`http://localhost:9125/admin-api/admin/approve-trust/${trustId}`);
+      const res = await axios.patch(`${import.meta.env.VITE_API_BASE_URL}/admin-api/admin/approve-trust/${trustId}`);
       alert(res.data.message);
       setTrusts(trusts.map(trust => 
         trust._id === trustId ? { ...trust, approved: true } : trust

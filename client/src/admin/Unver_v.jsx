@@ -9,7 +9,7 @@ function Unver_v() {
   useEffect(() => {
     const fetchUnverifiedVillages = async () => {
       try {
-        const res = await axios.get('http://localhost:9125/admin-api/admins/unverified-villages');
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/admin-api/admins/unverified-villages`);
         setVillages(res.data.payload);
       } catch (err) {
         setError("Error loading unverified villages.");
@@ -23,7 +23,7 @@ function Unver_v() {
 
   const handleApproveVillage = async (villageId) => {
     try {
-      const res = await axios.patch(`http://localhost:9125/admin-api/admin/approve-village/${villageId}`);
+      const res = await axios.patch(`${import.meta.env.VITE_API_BASE_URL}/admin-api/admin/approve-village/${villageId}`);
       alert(res.data.message);
       setVillages(villages.map(village => 
         village._id === villageId ? { ...village, approved: true } : village

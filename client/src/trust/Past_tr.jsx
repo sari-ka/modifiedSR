@@ -23,7 +23,7 @@ function Past_tr() {
   useEffect(() => {
     const fetchPastProjects = async () => {
       try {
-        const res = await axios.get(`http://localhost:9125/trust-api/trust/${trustName}/past-projects`);
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/trust-api/trust/${trustName}/past-projects`);
         console.log(res)
         setProjects(res.data.pastProjects || []);
       } catch (err) {
@@ -96,11 +96,11 @@ function Past_tr() {
                   {selectedImages.map((img, idx) => (
                     <div key={idx} className="col-md-4 mb-3">
                       <img
-                        src={`http://localhost:9125${img}`}
+                        src={`${import.meta.env.VITE_API_BASE_URL}${img}`}
                         alt="Proof"
                         className="img-fluid rounded shadow-sm zoomable-img"
                         style={{ objectFit: 'cover', height: '300px', cursor: 'zoom-in' }}
-                        onClick={() => handleImageClick(`http://localhost:9125${img}`)}
+                        onClick={() => handleImageClick(`${import.meta.env.VITE_API_BASE_URL}${img}`)}
                         />
                     </div>
                   ))}

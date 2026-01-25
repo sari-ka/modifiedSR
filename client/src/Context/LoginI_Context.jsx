@@ -12,7 +12,7 @@ function LoginI_Context({ children }) {
     setError("");
 
     try {
-      const res = await axios.get(`http://localhost:9125/individual-api/individual/${email}`);
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/individual-api/individual/${email}`);
       const IndividualDetails = Array.isArray(res.data.payload) ? res.data.payload[0] : res.data.payload;
 
       if (!IndividualDetails) {

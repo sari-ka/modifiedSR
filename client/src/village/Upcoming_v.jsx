@@ -10,7 +10,7 @@ function Upcoming_v() {
   useEffect(() => {
     const fetchUpcoming = async () => {
       try {
-        const res = await axios.get(`http://localhost:9125/village-api/${currentVillage}/upcoming`);
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/${currentVillage}/upcoming`);
         console.log(res.data);
         setUpcomingProblems(res.data);
       } catch (err) {
@@ -23,17 +23,17 @@ function Upcoming_v() {
   const handleStartProblem = async (problemId) => {
     try {
       // Step 1: Fetch villageId using the village name
-      const villageRes = await axios.get(`http://localhost:9125/village-api/village/${currentVillage}`);
+      const villageRes = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/village/${currentVillage}`);
       const villageId = villageRes.data.payload._id; // Get villageId from response
       
       // Step 2: Use the villageId in the PUT request
       const res = await axios.put(
-        `http://localhost:9125/village-api/village/${villageId}/${problemId}/start`
+        `${import.meta.env.VITE_API_BASE_URL}/village-api/village/${villageId}/${problemId}/start`
       );
       console.log('Problem started:', res.data);
   
       // Refresh upcoming problems after marking started
-      const refresh = await axios.get(`http://localhost:9125/village-api/${currentVillage}/upcoming`);
+      const refresh = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/${currentVillage}/upcoming`);
       setUpcomingProblems(refresh.data);
   
     } catch (err) {

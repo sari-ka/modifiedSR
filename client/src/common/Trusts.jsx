@@ -12,7 +12,7 @@ function Trusts() {
     // console.log(error.length);
     try {
       // console.log("helooooo")
-      const res = await axios.get('http://localhost:9125/trust-api/trust');
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/trust-api/trust`);
       // console.log(res)
       if (res.data.message === 'trust') {
         const trustList = res.data.payload;
@@ -53,7 +53,7 @@ function Trusts() {
 
   const getTotalSpentByTrust = async (trustName) => {
     try {
-      const response = await axios.get(`http://localhost:9125/trust-api/trust/${trustName}/total-spent`);
+      const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/trust-api/trust/${trustName}/total-spent`);
       return response.data.totalSpent || 0;
     } catch (err) {
       console.error('Error fetching total spent:', err.response ? err.response.data : err.message);

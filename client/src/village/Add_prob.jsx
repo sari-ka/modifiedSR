@@ -20,7 +20,7 @@ function Add_prob() {
       };
 
       const res = await axios.put(
-        `http://localhost:9125/village-api/${currentVillage}/add-problem`, payload
+        `${import.meta.env.VITE_API_BASE_URL}/village-api/${currentVillage}/add-problem`, payload
       );
       
       console.log("Problem added successfully:", res.data);

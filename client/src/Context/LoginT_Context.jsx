@@ -12,7 +12,7 @@ function LoginT_Context({ children }) {
     setError("");
 
     try {
-      const res = await axios.get(`http://localhost:9125/trust-api/trust/${trustname}`);
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/trust-api/trust/${trustname}`);
       const TrustDetails = Array.isArray(res.data.payload) ? res.data.payload[0] : res.data.payload;
 
       if (!TrustDetails) {

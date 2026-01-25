@@ -10,7 +10,7 @@ function Individual_profile() {
   useEffect(() => {
     const fetchIndividual = async () => {
       try {
-        const res = await axios.get(`http://localhost:9125/individual-api/individual/${currentIndividual.email}`);
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/individual-api/individual/${currentIndividual.email}`);
         setIndividual(res.data.payload[0]);
       } catch (err) {
         console.error(err);

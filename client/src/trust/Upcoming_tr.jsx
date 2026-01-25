@@ -19,7 +19,7 @@ function Upcoming_tr() {
                 }
 
                 // Step 1: Get the assigned problems from the trust
-                const res = await axios.get(`http://localhost:9125/trust-api/${currentTrust}/upcoming`);
+                const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/trust-api/${currentTrust}/upcoming`);
                 const assignedProblems = res.data || [];
 
                 // Step 2: Fetch full problem details for each assigned problem
@@ -27,7 +27,7 @@ function Upcoming_tr() {
                     assignedProblems.map(async (assignedProblem) => {
                         try {
                             if (assignedProblem.village_id && assignedProblem.problem_id) {
-                                const response = await axios.get(`http://localhost:9125/village-api/${assignedProblem.village_id}/problem/${assignedProblem.problem_id}`);
+                                const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/${assignedProblem.village_id}/problem/${assignedProblem.problem_id}`);
                                 const fullProblem = response.data; // Full problem detail
 
                                 // Step 3: Store village_id -> problem_id mapping
@@ -72,14 +72,14 @@ function Upcoming_tr() {
         try {
             // Send the PUT request to start the problem
             const res = await axios.put(
-                `http://localhost:9125/trust-api/trust/${villageId}/${problemId}/start`
+                `${import.meta.env.VITE_API_BASE_URL}/trust-api/trust/${villageId}/${problemId}/start`
             );
 
             if (res.data && res.data.payload) {
                 console.log("Problem started:", res.data.payload);
 
                 // Refresh the list of upcoming problems to reflect changes
-                const refreshRes = await axios.get(`http://localhost:9125/trust-api/${currentTrust}/upcoming`);
+                const refreshRes = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/trust-api/${currentTrust}/upcoming`);
                 setUpcomingProblems(refreshRes.data);
             } else {
                 console.error("Failed to start problem:", res);

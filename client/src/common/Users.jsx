@@ -10,7 +10,7 @@ function Users() {
   // Fetch list of individuals
   async function handleUsers() {
     try {
-      const res = await axios.get('http://localhost:9125/individual-api/individual');
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/individual-api/individual`);
       if (res.data.message === 'Individuals') {
         setUsers(res.data.payload);
         setError('');
@@ -26,7 +26,7 @@ function Users() {
   // Fetch total funded amount for each individual
   async function handleTotalFundedAmounts() {
     try {
-      const res = await axios.get('http://localhost:9125/individual-api/individual-total-funding');
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/individual-api/individual-total-funding`);
       if (res.data.message === 'Total funded amounts for individuals') {
         const amounts = res.data.payload.reduce((acc, curr) => {
           acc[curr.email] = curr.totalFundedAmount;

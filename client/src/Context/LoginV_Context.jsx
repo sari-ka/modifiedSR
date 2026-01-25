@@ -7,7 +7,7 @@ function LoginV_Context({children}) {
     let [loginStatus,setLoginStatus]=useState(false)
     async function handleVillageVerify({name,password}){
         setError("")
-        let res= await axios.get(`http://localhost:9125/village-api/village/${name}`)
+        let res= await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/village/${name}`)
         if (res.data.payload) {
             let VillageDetails = res.data.payload;
             console.log(res.data)

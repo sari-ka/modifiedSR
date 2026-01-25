@@ -40,7 +40,7 @@ const TrustProfile = () => {
     console.log('Fetching title for problemId:', problemId);
   
     try {
-      const res = await fetch(`http://localhost:9125/trust-api/problem-title/${problemId}`);
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/trust-api/problem-title/${problemId}`);
       const data = await res.json();
   
       console.log('Response for', problemId, ':', data);
@@ -118,7 +118,7 @@ const TrustProfile = () => {
       setError(null);
       
       // Fetch trust details
-      const trustRes = await axios.get(`http://localhost:9125/trust-api/trust/${trustname}`);
+      const trustRes = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/trust-api/trust/${trustname}`);
       if (trustRes.data.payload && trustRes.data.payload.length > 0) {
         const trustData = trustRes.data.payload[0];
         setTrustDetails(trustData);
@@ -180,7 +180,7 @@ const TrustProfile = () => {
   // Fetch all villages data
   const fetchAllVillages = async () => {
     try {
-      const response = await axios.get('http://localhost:9125/village-api/village');
+      const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/village`);
       setVillages(response.data.payload || []);
     } catch (err) {
       console.error("Error fetching all villages:", err);
@@ -200,7 +200,7 @@ const TrustProfile = () => {
   
       // Call the backend route for top villages by money
       const response = await axios.get(
-        `http://localhost:9125/trust-api/trust/${trustname}/top-villages`
+        `${import.meta.env.VITE_API_BASE_URL}/trust-api/trust/${trustname}/top-villages`
       );
       // console.log(response)
       const data = response.data.topVillages || [];

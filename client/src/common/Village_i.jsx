@@ -12,7 +12,7 @@ function Village_i() {
   async function handleVillages() {
     setError('');
     try {
-      const res = await axios.get('http://localhost:9125/village-api/village');
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/village`);
       console.log(res)
       if (res.data.message === 'Villages') {
         setVillages(res.data.payload);

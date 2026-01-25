@@ -17,7 +17,7 @@ function Ongoing_v() {
 
   const fetchOngoing = async () => {
     try {
-      const res = await axios.get(`http://localhost:9125/village-api/${currentVillage}/ongoing`);
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/${currentVillage}/ongoing`);
       setOngoingProblems(res.data);
     } catch (err) {
       console.error(err);
@@ -40,11 +40,11 @@ function Ongoing_v() {
     if (!rating) return alert("Please provide a rating.");
 
     try {
-      const villageRes = await axios.get(`http://localhost:9125/village-api/village/${currentVillage}`);
+      const villageRes = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/village/${currentVillage}`);
       const villageId = villageRes.data.payload._id;
 
       await axios.put(
-        `http://localhost:9125/village-api/village/${villageId}/${selectedProblemId}/done`,
+        `${import.meta.env.VITE_API_BASE_URL}/village-api/village/${villageId}/${selectedProblemId}/done`,
         { rating: Number(rating), message }
       );
 

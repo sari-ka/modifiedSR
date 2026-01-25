@@ -12,7 +12,7 @@ function Villages() {
 
   async function fetchVillages() {
     try {
-      const res = await axios.get('http://localhost:9125/village-api/village');
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/village-api/village`);
       if (res.data.message === 'Villages') {
         setVillages(res.data.payload);
         setError('');
@@ -46,13 +46,13 @@ function Villages() {
   };
 
   const handleAccept = async (villageId, problemId) => {
-    const res = await axios.get(`http://localhost:9125/trust-api/trust/${currentTrust}`);
+    const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/trust-api/trust/${currentTrust}`);
     let trustId = res.data.payload[0]._id
     console.log('Accepting project:', { villageId, problemId });
     
     try {
       const response = await axios.put(
-        `http://localhost:9125/village-api/${villageId}/problem/${problemId}/${trustId}/accept`,
+        `${import.meta.env.VITE_API_BASE_URL}/village-api/${villageId}/problem/${problemId}/${trustId}/accept`,
         {}
       );
   

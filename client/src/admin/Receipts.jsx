@@ -9,7 +9,7 @@ function Receipts() {
 
   const fetchReceipts = async () => {
     try {
-      const res = await axios.get('http://localhost:9125/admin-api/admins/pending-receipts');
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/admin-api/admins/pending-receipts`);
       setReceipts(res.data.payload || []);
     } catch (err) {
       console.error('Failed to fetch receipts:', err);
@@ -19,7 +19,7 @@ function Receipts() {
   const updateStatus = async (individualEmail, receiptId, status) => {
     try {
       const res = await axios.patch(
-        `http://localhost:9125/admin-api/admin/receipt/${individualEmail}/${receiptId}`,
+        `${import.meta.env.VITE_API_BASE_URL}/admin-api/admin/receipt/${individualEmail}/${receiptId}`,
         { status }
       );
       setMessage(res.data.message);
@@ -105,7 +105,7 @@ function Receipts() {
                 <p><strong>Submitted On:</strong> {new Date(selectedReceipt.submitted_on).toLocaleString()}</p>
 
                 <img
-                  src={`http://localhost:9125${selectedReceipt.receipt_img}`}
+                  src={`${import.meta.env.VITE_API_BASE_URL}${selectedReceipt.receipt_img}`}
                   alt="Receipt"
                   className="img-fluid rounded shadow-sm mt-3"
                   style={{
